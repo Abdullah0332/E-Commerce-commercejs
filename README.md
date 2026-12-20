@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# E-Commerce with Commerce.js
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React storefront that reads products from a Commerce.js (Chec) store, manages a cart, and runs a two-step checkout with Stripe card input.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Product list loaded from the Commerce.js store
+- Cart with quantity changes, item removal, emptying the cart and a subtotal
+- Cart item count in the navigation bar
+- Checkout step 1: shipping address form, with countries, subdivisions and shipping options loaded from Commerce.js
+- Checkout step 2: order summary and Stripe card element
+- Confirmation screen with the order reference, or the error message returned by Commerce.js
 
-### `yarn start`
+## Built with
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- React (Create React App)
+- React Router
+- Commerce.js
+- Stripe.js and React Stripe.js
+- Material UI
+- React Hook Form
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Project structure
 
-### `yarn test`
+```
+src/App.js                    routes, cart and order state
+src/lib/commerce.js           Commerce.js client
+src/components/Products       product list and product card
+src/components/Cart           cart page and cart items
+src/components/CheckOutForm   address form, payment form, order review
+src/components/Navbar         top bar with cart link
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `yarn build`
+Requires Node.js, a Commerce.js store with products and shipping zones, and a Stripe account connected to that store.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The development server runs at http://localhost:3000. `npm run build` creates a production build.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Environment variables
 
-### `yarn eject`
+Set these in a `.env` file in the project root. `.env.example` lists the names.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+| Name | Purpose |
+| --- | --- |
+| `REACT_APP_CHEC_PUBLICK_KEY` | Public API key of the Commerce.js store (the spelling matches the code) |
+| `REACT_APP_STRIPE_PUBLIC_KEY` | Stripe publishable key |
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Status and limitations
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Learning project from 2021. It uses older library versions.
+- The store depends on the hosted Commerce.js API and has no backend of its own.
+- The checkout code logs order and shipping data to the browser console.
